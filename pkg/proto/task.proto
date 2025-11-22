@@ -1,0 +1,27 @@
+syntax = "proto3";
+
+
+package task;
+option go_package = "pkg/proto/pb";
+
+
+service Worker {
+    rpc SortChunk(SortRequest) returns (SortResponse);
+}
+
+
+message SortRequest {
+    repeated string lines = 1;
+    bool flag_n = 2;
+    bool flag_r = 3;
+    bool flag_u = 4;
+    bool flag_m = 5;
+    bool flag_b = 6;
+    bool flag_h = 7;
+    int32 flag_k = 8;
+
+}
+
+message SortResponse {
+    repeated string sorted_lines = 1;
+}
